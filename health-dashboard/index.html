@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html ng-app="healthApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Health Day 2026 - Health Stats Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body ng-controller="HealthController as ctrl">
+    <div class="container">
+        <header>
+            <h1>🌍 World Health Day 2026</h1>
+            <p>"Health for All – Real-time Awareness Dashboard"</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="card">
+                <h3>🩺 Global Health Index</h3>
+                <p class="big-number">{{ ctrl.healthIndex }}</p>
+                <progress value="{{ ctrl.healthIndex }}" max="100"></progress>
+            </div>
+
+            <div class="card">
+                <h3>🏥 Hospital Beds (per 1000)</h3>
+                <p class="big-number">{{ ctrl.hospitalBeds }}</p>
+            </div>
+
+            <div class="card">
+                <h3>🧑‍⚕️ Doctors per 1000</h3>
+                <p class="big-number">{{ ctrl.doctorsPerThousand }}</p>
+            </div>
+
+            <div class="card">
+                <h3>💧 Safe Water Access (%)</h3>
+                <p class="big-number">{{ ctrl.safeWater }}%</p>
+                <progress value="{{ ctrl.safeWater }}" max="100"></progress>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h2>📊 Top 5 Health Concerns (World Health Day 2026)</h2>
+            <canvas id="healthChart" width="400" height="200"></canvas>
+        </div>
+
+        <div class="action-card">
+            <h3>🤝 Take Action This World Health Day</h3>
+            <ul>
+                <li ng-repeat="tip in ctrl.healthTips">{{ tip }}</li>
+            </ul>
+            <button ng-click="ctrl.refreshData()">🔄 Refresh Data</button>
+        </div>
+
+        <footer>
+            <p>Data for awareness purpose | World Health Organization Goals</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
